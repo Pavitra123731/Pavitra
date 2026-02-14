@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home Decor Store</title>
+
+<style>
+
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+}
+
+
+header{
+    background:#111;
+    padding:15px 8%;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    color:#fff;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.nav-links a{
+    color:#fff;
+    text-decoration:none;
+    margin-left:20px;
+    cursor:pointer;
+}
+
+.nav-links a:hover{
+    color:orange;
+}
+
+.cart-count{
+    background:red;
+    padding:3px 8px;
+    border-radius:50%;
+    font-size:12px;
+}
+
+
+.section{
+    display:none;
+    padding:80px 8%;
+}
+
+.active{
+    display:block;
+}
+
+
+#home{
+    height:90vh;
+    background:url('https://images.unsplash.com/photo-1505691938895-1758d7feb511') center/cover no-repeat;
+    color:white;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+#home h1{
+    font-size:55px;
+}
+
+.btn{
+    padding:12px 25px;
+    background:orange;
+    color:white;
+    border:none;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+    gap:25px;
+    margin-top:40px;
+}
+
+.card{
+    background:white;
+    border-radius:10px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.1);
+    text-align:center;
+    padding-bottom:15px;
+}
+
+.card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+}
+
+.price{
+    color:orange;
+    font-weight:bold;
+    margin:10px 0;
+}
+
+.card button{
+    padding:8px 20px;
+    background:#111;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.card button:hover{
+    background:orange;
+}
+
+
+.cart-container{
+    max-width:600px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+}
+
+.cart-container ul{
+    list-style:none;
+    margin:20px 0;
+}
+
+.cart-container li{
+    display:flex;
+    justify-content:space-between;
+    padding:8px 0;
+    border-bottom:1px solid #ddd;
+}
+
+input, textarea{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+footer{
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+<nav class="navbar">
+<div class="logo">HOME<BR>   SWEET  SETUP</div>
+<div class="nav-links">
+<a onclick="showSection('homeSection')">Home</a>
+<a onclick="showSection('productsSection')">Products</a>
+<a onclick="showSection('aboutSection')">About</a>
+<a onclick="showSection('cartSection')">Cart <span class="cart-count" id="cart-count">0</span></a>
+</div>
+</nav>
+</header>
+
+
+<section id="homeSection" class="section active">
+<div id="home">
+<h1>Transform Your Living Space</h1>
+<p>Discover modern stylish decor products</p>
+<button class="btn" onclick="showSection('productsSection')">Shop Now</button>
+</div>
+</section>
+
+
+<section id="productsSection" class="section">
+<h2>Our Products</h2>
+
+<div class="products">
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1567016432779-094069958ea5?w=400">
+        <h3>Sofa Cover</h3>
+        <div class="price">₹350</div>
+        <button onclick="addToCart('Sofa Cover',350)">Add to Cart</button>
+        </div>
+        
+        <div class="card">
+        <img src="https://images.unsplash.com/photo-1517991104123-1d56a6e81ed9?w=400">
+        <h3>Lamp</h3>
+        <div class="price">₹500</div>
+        <button onclick="addToCart('Lamp',500)">Add to Cart</button>
+        </div>
+        
+        <div class="card">
+        <img src="https://plus.unsplash.com/premium_photo-1680112806039-244731d88d45?w=400">
+        <h3>Chair</h3>
+        <div class="price">₹599</div>
+        <button onclick="addToCart('Chair',599)">Add to Cart</button>
+        </div>
+        
+        <div class="card">
+            <img src="https://media.istockphoto.com/id/2159804730/photo/hotel-room-in-the-beautiful-city-of-cartagena.jpg?s=612x612&w=0&k=20&c=H5mWVODXRSaje9TTZimzW6NdiLjAM59_ST8LXuBd6iE=">
+            <h3>Asthetic mirrors</h3>
+            <div class="price">₹474</div>
+            <button onclick="addToCart('Asthetic mirror',500)">Add to Cart</button>
+            </div>
+        
+            <div class="card">
+                <img src="https://media.istockphoto.com/id/2211285831/photo/comfortable-tables-and-chairs-in-a-vintage-restaurant.jpg?s=612x612&w=0&k=20&c=2kyKvsWOlCQyyHuRo9QniLTzvB1_mbsZcL5bkxziJ6g=">
+                <h3>Showcase tables</h3>
+                <div class="price">₹499</div>
+                <button onclick="addToCart('Showcase tables',500)">Add to Cart</button>
+                </div>
+        
+                <div class="card">
+                    <img src="https://media.istockphoto.com/id/1023293454/photo/master-bedroom.jpg?s=612x612&w=0&k=20&c=1uBDJlARVaWBGrZ6j0O2JkqZ1XweVXObFptFG7Mi_KU=">
+                    <h3>Soft cushions</h3>
+                    <div class="price">₹468</div>
+                    <button onclick="addToCart('Sofa cushions',500)">Add to Cart</button>
+                    </div>
+        
+        
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1767692965523-094a310db890?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTR8fGdsYXNzJTIwY2FuZGxlfGVufDB8fDB8fHww">
+                        <h3>Glass candle</h3>
+                        <div class="price">₹299</div>
+                        <button onclick="addToCart('Glass candle',500)">Add to Cart</button>
+                        </div>
+        
+        
+                        <div class="card">
+                            <img src="https://plus.unsplash.com/premium_photo-1678752717582-f46bb39890c4?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8aGFuZ2luZ3N8ZW58MHx8MHx8fDA%3D">
+                            <h3>Asthetic hangings</h3>
+                            <div class="price">₹329</div>
+                            <button onclick="addToCart('Asthetic hangings',500)">Add to Cart</button>
+                            </div>
+        
+        
+                            <div class="card">
+                                <img src="https://images.unsplash.com/photo-1502089418555-ebcba08cb377?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8Zmxvd2VyJTIwdmFzZXxlbnwwfHwwfHx8MA%3D%3D">
+                                <h3>Flower vase</h3>
+                                <div class="price">₹199</div>
+                                <button onclick="addToCart('Flower vase',500)">Add to Cart</button>
+                                </div>
+        
+                                <div class="card">
+                                    <img src="https://media.istockphoto.com/id/1218412758/photo/shoe-rack-with-family-shoes-and-a-domestic-cat-around.jpg?s=612x612&w=0&k=20&c=2GfHfwJ8QMJw_3BbQnEVTvnvkVot500QwKU4reReavQ=">
+                                    <h3>Shoe racks</h3>
+                                    <div class="price">₹399</div>
+                                    <button onclick="addToCart('Shoe racks',500)">Add to Cart</button>
+                                    </div>
+        
+                                    <div class="card">
+                                        <img src="https://media.istockphoto.com/id/2243571794/photo/stack-of-multicolored-quality-rugs-at-carpet-shop-carpets-variety-selection-rolled-up-rugs.jpg?s=612x612&w=0&k=20&c=8x6gvt5JJRBrcXJJsaa34VR7ymecbHmYipIUdJtko3Y=">
+                                        <h3>Carpets</h3>
+                                        <div class="price">₹699</div>
+                                        <button onclick="addToCart('Carpets',500)">Add to Cart</button>
+                                        </div>
+        
+                                        <div class="card">
+                                            <img src="https://media.istockphoto.com/id/1090694054/photo/coffee-cups-color-scale-effect.jpg?s=612x612&w=0&k=20&c=kbKBwtYhLFFhURXej7jHvT1BVjDOgf4M7o5Tl7007VI=">
+                                            <h3>Coffee Mugs</h3>
+                                            <div class="price">₹599</div>
+                                            <button onclick="addToCart('Coffee mugs',500)">Add to Cart</button>
+                                            </div>
+        
+                                            <div class="card">
+                                                <img src="https://media.istockphoto.com/id/2204886733/photo/man-taking-leftovers-from-refrigerator-for-dinner.jpg?s=612x612&w=0&k=20&c=gTfAb0yWcOge1CCyijY1t44OCSBNOAXk2C6oQGPRCa8=">
+                                                <h3>Food grade containers</h3>
+                                                <div class="price">₹634</div>
+                                                <button onclick="addToCart('Food grade containers',500)">Add to Cart</button>
+                                                </div>
+        
+                                                <div class="card">
+                                                    <img src="https://media.istockphoto.com/id/2216696656/photo/colorful-plates-displayed-in-a-modern-kitchen-setting.jpg?s=612x612&w=0&k=20&c=iDuNAZZvxxRz73XFajVyIO3DnvTMp2XJcC5bKo5gDxI=">
+                                                    <h3> Primium Plates</h3>
+                                                    <div class="price">₹799</div>
+                                                    <button onclick="addToCart('primium plates',500)">Add to Cart</button>
+                                                    </div>
+            
+                                                    <div class="card">
+                                                        <img src="https://media.istockphoto.com/id/2248579245/photo/bedroom.jpg?s=612x612&w=0&k=20&c=BW2LCvyFApsgvGMXkrZBDhWTQ-ij1H0URD-_4m1xo4I=">
+                                                        <h3>Bedsheets</h3>
+                                                        <div class="price">₹599</div>
+                                                        <button onclick="addToCart('bedsheets',500)">Add to Cart</button>
+                                                        </div>
+            
+                                                        <div class="card">
+                                                            <img src="https://media.istockphoto.com/id/1169150264/photo/traditional-thai-style-window-decoation-with-flower-mobile.jpg?s=612x612&w=0&k=20&c=naW2q_p361YLro1ZctPQAoT88On37UF1tVYnQJ58u4Y=">
+                                                            <h3>Hand crafted torans</h3>
+                                                            <div class="price">₹369</div>
+                                                            <button onclick="addToCart('hand crafted torans',500)">Add to Cart</button>
+                                                            </div>
+            
+                                                            <div class="card">
+                                                                <img src="https://media.istockphoto.com/id/696070480/photo/straw-baskets.jpg?s=612x612&w=0&k=20&c=1NdEt-F3Mi17z7pML-Eq2BmO4KugE868weHEZvOmnqc=">
+                                                                <h3>Straw baskets</h3>
+                                                                <div class="price">₹500</div>
+                                                                <button onclick="addToCart('straw baskets',500)">Add to Cart</button>
+                                                                </div>
+            
+                                                                <div class="card">
+                                                                    <img src="https://media.istockphoto.com/id/1169212616/photo/lightings-on-the-ceiling.jpg?s=612x612&w=0&k=20&c=mFE5Eq6wmzQbonynqxroIKLJBt-5JVjcxLXhaiHTmzY=">
+                                                                    <h3>Home lightings</h3>
+                                                                    <div class="price">₹999</div>
+                                                                    <button onclick="addToCart('Home lightings',500)">Add to Cart</button>
+                                                                    </div>
+                                            
+
+</div>
+</section>
+
+
+<section id="aboutSection" class="section">
+<h2>About Us</h2>
+<p style="margin-top:20px; line-height:1.8;">
+Home Decor Store was founded with a mission to make homes beautiful and stylish at affordable prices.<br>
+Customer satisfaction is our top priority.
+</p>
+</section>
+
+
+<section id="cartSection" class="section">
+<h2>Your Cart</h2>
+
+<div class="cart-container">
+<p>Total Items: <strong id="cart-items">0</strong></p>
+<ul id="cart-list"></ul>
+<p><strong>Total Price: ₹<span id="total-price">0</span></strong></p>
+
+<button onclick="clearCart()" class="btn" style="background:red;">Clear Cart</button>
+<button onclick="showSection('buySection')" class="btn" style="margin-left:10px;">Buy Now</button>
+</div>
+</section>
+
+
+<section id="buySection" class="section">
+<h2>Checkout</h2>
+
+<div class="cart-container">
+<form onsubmit="placeOrder(event)">
+
+<label>Full Name</label>
+<input type="text" required>
+
+<label>Address</label>
+<textarea required></textarea>
+
+<label>Phone Number</label>
+<input type="tel" required>
+
+<p><strong>Total Amount: ₹<span id="final-price">0</span></strong></p>
+
+<button type="submit" class="btn">Place Order</button>
+
+</form>
+</div>
+</section>
+
+<footer>
+© 2026 Home Decor Store | Designed by Pavitra
+</footer>
+
+<script>
+
+let cartCount = 0;
+let totalPrice = 0;
+
+function showSection(sectionId){
+    document.querySelectorAll('.section').forEach(section=>{
+        section.classList.remove('active');
+    });
+
+    document.getElementById(sectionId).classList.add('active');
+
+    if(sectionId === 'buySection'){
+        document.getElementById("final-price").innerText = totalPrice;
+    }
+}
+
+function addToCart(name, price){
+    cartCount++;
+    totalPrice += price;
+
+    document.getElementById("cart-count").innerText = cartCount;
+    document.getElementById("cart-items").innerText = cartCount;
+    document.getElementById("total-price").innerText = totalPrice;
+
+    const li = document.createElement("li");
+    li.innerHTML = name + " <span>₹" + price + "</span>";
+    document.getElementById("cart-list").appendChild(li);
+}
+
+function clearCart(){
+    cartCount = 0;
+    totalPrice = 0;
+
+    document.getElementById("cart-count").innerText = 0;
+    document.getElementById("cart-items").innerText = 0;
+    document.getElementById("total-price").innerText = 0;
+    document.getElementById("cart-list").innerHTML = "";
+}
+
+function placeOrder(event){
+    event.preventDefault();
+
+    if(cartCount === 0){
+        alert("Your cart is empty!");
+        return;
+    }
+
+    alert("Order Placed Successfully! 🎉");
+
+    clearCart();
+    showSection('homeSection');
+}
+
+</script>
+
+</body>
+</html>
